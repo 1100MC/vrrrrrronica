@@ -2400,6 +2400,8 @@ function updateBattle(){
   if(B.flee)B.catX+=4;
   if(B.petting){if(frame%9===0)B.hearts.push({x:B.catX+6+Math.random()*34,y:36,life:55});B.fusa=Math.min(1,B.fusa+.02);}
   B.hearts.forEach(h=>{h.y-=.5;h.life--;});B.hearts=B.hearts.filter(h=>h.life>0);
+  if(B.atk!=null)B.atk++;
+  if(B.phase==='menu'&&!D&&B.acted){B.acted=false;if(canCounter()&&Math.random()<1/3)return counter();}
   if(B.phase==='menu'&&!D){
     if(pressed('up')){B.sel=(B.sel+4)%5;SFX.sel();}
     if(pressed('down')){B.sel=(B.sel+1)%5;SFX.sel();}
@@ -2418,6 +2420,35 @@ function updateBattle(){
     if(pressed('a')){consume();SFX.sel();const u=it[B.bsel].u;if(!u){B.phase='menu';return;}B.phase='anim';u();}
   }
 }
+// ---- CONTRATTACCO: ogni tanto (1 volta su 3, a caso) il gatto risponde ----
+function canCounter(){
+  const t=B.c.type;
+  return state==='battle'&&!B.distract&&!B.crash&&!B.flee&&!B.petting&&B.catX<160&&!['jap','pardo','pigeon'].includes(t);
+}
+const COUNTERS=[
+  ['GRAFFIO','scratch',n=>{const k=Math.min(G.money,1+Math.floor(Math.random()*3));G.money-=k;
+     return k?['GRAFFIA LO ZAINO DI VERONICA: CADONO '+k+(k===1?' MONETA.':' MONETE.'),n+' NE NASCONDE UNA SOTTO LA ZAMPA. FA FINTA DI NIENTE.']
+             :['GRAFFIA LO ZAINO DI VERONICA... MA E\' GIA\' VUOTO.',n+' E\' DELUSO. ANCHE UN PO\' PER TE.'];}],
+  ['SOFFIO','hiss',n=>['FSSSSSSH! UN SOFFIO DA CAFFETTIERA.','VERONICA RESTA SPETTINATA PER IL RESTO DELLA GIORNATA.']],
+  ['PALLA DI PELO','ball',n=>['BLEAH. UNA PALLA DI PELO SULLE SCARPE DI VERONICA.','DIGNITA\' -1. LE SCARPE -2.']],
+  ['AGGUATO ALLE CAVIGLIE','ankle',n=>['SBUCA DA SOTTO E MORDICCHIA UNA CAVIGLIA!','VERONICA SALTELLA SU UNA GAMBA SOLA. '+n+' SEMBRA SODDISFATTO.']],
+  ['ZAMPATA SUL NASO','nose',n=>{G.liters=+(G.liters+0.2).toFixed(1);return ['PAF! UNA ZAMPATA PRECISA, SENZA UNGHIE. QUASI.','VERONICA STARNUTISCE E LE SCAPPA UNA LACRIMA. (+0.2 LITRI)'];}],
+  ['TESTATA','head',n=>['UNA TESTATA DRITTA NELLO STINCO!','FA MALE. MA NEL LINGUAGGIO DEI GATTI E\' QUASI UN COMPLIMENTO.']]];
+function counter(){
+  const n=B.c.name,k=COUNTERS[Math.floor(Math.random()*COUNTERS.length)];
+  B.phase='anim';B.atk=0;B.atkFx=k[1];SFX.bump();
+  say([n+' CONTRATTACCA!',n+' USA '+k[0]+'!',...k[2](n)],()=>{B.atk=null;B.phase='menu';});
+}
+function drawCounter(vx,vy){ // effetto del contrattacco su Veronica
+  const t=B.atk;if(t==null)return; // l'effetto resta finche' c'e' il messaggio
+  const r=(x,y,w,h,c)=>R(Math.round(x),Math.round(y),w,h,c);
+  if(B.atkFx==='scratch'){for(let i=0;i<3;i++)for(let j=0;j<Math.min(18,t);j++){r(vx+12+i*7+j*0.7,vy+2+j,3,1,3);r(vx+13+i*7+j*0.7,vy+2+j,1,1,0);}}
+  else if(B.atkFx==='hiss'){for(let i=0;i<4;i++){const d=(t*2+i*8)%30;r(vx+48-d,vy+6+i*5,7,1,3);r(vx+48-d,vy+7+i*5,7,1,0);}}
+  else if(B.atkFx==='ball'){const y=Math.min(vy+40,vy-6+t*1.6);r(vx+29,y-1,9,7,3);r(vx+30,y,7,5,2);r(vx+31,y+1,2,1,0);}
+  else if(t<40||t%20<14){const cx=vx+(B.atkFx==='nose'?24:B.atkFx==='head'?30:20),cy=vy+(B.atkFx==='nose'?12:40);
+    r(cx-6,cy-1,13,3,3);r(cx-1,cy-6,3,13,3);r(cx-4,cy-4,2,2,3);r(cx+3,cy-4,2,2,3);r(cx-4,cy+3,2,2,3);r(cx+3,cy+3,2,2,3);
+    r(cx-5,cy,11,1,0);r(cx,cy-5,1,11,0);r(cx-1,cy-1,3,3,0);}
+}
 function battleBag(){
   const a=[];
   if(G.costume)a.push({l:'COSTUME',u:()=>choose(2,'costume')});
@@ -2435,6 +2466,7 @@ function choose(i,item){
     if(battleBag().length===1)return say(['NELLO ZAINO CI SONO SOLO FAZZOLETTI. USATISSIMI.'],()=>{B.phase='menu';});
     B.phase='bag';B.bsel=0;return;
   }
+  B.acted=true;
   if(B.c.type==='jap'&&item!=='japPet'){
     const out=()=>endBattle('run'),back=()=>{B.phase='menu';};
     if(i===1&&G.japCalm)return say(['VERONICA TRATTIENE LE LACRIME...','ALLUNGA LA MANO, PIANO PIANO...','JAP NON SI SPOSTA. NEMMENO DI TRE CENTIMETRI.'],()=>choose(1,'japPet'));
@@ -2694,14 +2726,17 @@ function drawBattle(){
   if(fxOn&&B.fx==='fusa')cox=frame%4<2?1:-1;            // vibra di fusa
   if(fxOn&&B.fx==='laccio')coy=-Math.round(Math.abs(Math.sin(frame/7))*6); // saltella sul laccio
   if(fxOn&&B.fx==='ignora')cox=-Math.round(4+Math.sin(frame/20)*4); // si avvicina per farsi notare
+  if(B.atk!=null&&B.atk<20){cox-=Math.round(Math.sin(B.atk/20*Math.PI)*22);coy+=Math.round(Math.sin(B.atk/20*Math.PI)*8);}
   if(B.catX<160)spr(c.spr[fr],B.catX+cox,coy,false,3);
   // Veronica di spalle
-  const vx=B.verX,vy=46+(B.crying&&frame%10<5?1:0);
+  const hit=B.atk!=null&&B.atk>8&&B.atk<22?(frame%4<2?2:-2):0; // Veronica sobbalza quando il gatto colpisce
+  const vx=B.verX+hit,vy=46+(B.crying&&frame%10<5?1:0);
   spr(S.vu,vx,vy,false,3);
   if(B.costume){for(let r=0;r<7;r++){R(vx+12-r,vy-2+r,r+1,1,3);R(vx+36,vy-2+r,r+1,1,3);}R(vx+9,vy+30,30,3,3);}
   B.tears.forEach(t=>{R(t.x,t.y,2,3,2);R(t.x,t.y,1,1,0);});
   B.hearts.forEach(h=>spr(S.heart,h.x,h.y));
-  if(c.map==='fiume'&&B.catX<160){R(B.catX+12,18,9,6,3);R(B.catX+27,18,9,6,3);R(B.catX+21,18,6,2,3);} // occhiali da sole
+  if(c.map==='fiume'&&B.catX<160){const gx=B.catX+cox,gy=18+coy;R(gx+12,gy,9,6,3);R(gx+27,gy,9,6,3);R(gx+21,gy,6,2,3);} // occhiali da sole
+  drawCounter(vx,vy);
   if(B.crash&&B.distract&&B.catX<160){ // stelline da botta
     for(let i=0;i<3;i++){const a=frame/10+i*2.1;txt('*',B.catX+21+Math.cos(a)*16,4+Math.sin(a)*4,3);}
   }else if(fxOn)drawFx(B.fx||'laser',B.catX+cox,vx,vy);
