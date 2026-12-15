@@ -2476,7 +2476,7 @@ function choose(i,item){
     if(item&&item.startsWith('viz'))return say(['IL PARDO: "LE MOINE LE RICEVO DAI PRODUTTORI. NON DA TE."','(QUESTO QUI SI IPNOTIZZA. CHIEDI A UN CRITICO.)'],back);
   }
   if(item==='vanvera'){
-    B.distract=true;B.why='DALLE CHIACCHIERE';
+    B.distract=true;B.why='DALLE CHIACCHIERE';B.fx='bla';
     const lines=['"IL CINEMA E\' UN PESCE CHE SOGNA DI ESSERE UN TRAM."','"OGNI GATTO E\' UN LUNEDI\' CHE HA SMESSO DI ASPETTARE."','"IL PARDO E IL BRODO HANNO LA STESSA ANIMA. E\' SCIENZA."','"NON HO DORMITO PERCHE\' IL SONNO E\' UN FILM SENZA SOTTOTITOLI."'];
     return say(['VERONICA COMINCIA A PARLARE A VANVERA:',pick(lines),
       B.c.type==='pardo'?'IL PARDO ASCOLTA RAPITO: "FINALMENTE UNA CRITICA CINEMATOGRAFICA ONESTA."':n+' INCLINA LA TESTA. NON HA MAI SENTITO NIENTE DEL GENERE.',
@@ -2516,7 +2516,7 @@ function choose(i,item){
     const act=[['VERONICA FA LE FUSA: RRRRRR. SEMBRA UN FRIGORIFERO VECCHIO.'],['VERONICA FA GLI OCCHI DOLCI: CHIUDE E RIAPRE LE PALPEBRE, PIANO PIANO.'],
       ['VERONICA SI SFILA UN LACCIO DELLA SCARPA E LO FA STRISCIARE PER TERRA.'],['VERONICA FA FINTA DI NIENTE. GUARDA IL CIELO. FISCHIETTA.']][k];
     if(k===pref){
-      B.distract=true;B.why='DALLE COCCOLE';SFX.purr();
+      B.distract=true;B.why='DALLE COCCOLE';B.fx=['fusa','occhi','laccio','ignora'][k];SFX.purr();
       return say([...act,[n+' CHIUDE GLI OCCHI E RISPONDE: RRRR. SI SCIOGLIE COME UN GELATO!',n+' RICAMBIA IL BATTITO DI CIGLIA. TRA GATTI VUOL DIRE: MI FIDO DI TE.',
         n+' SALTA SUL LACCIO COME UNA TIGRE IN MINIATURA. NON PENSA AD ALTRO!',n+' SI SENTE TRASCURATO... E SI AVVICINA PER FARSI NOTARE!'][k],
         G.unlocked?'(ORA E\' TUTTO PRESO: NON PIANGERE, E ALLUNGA LA MANO.)':'(ORA SAREBBE IL MOMENTO DI NON PIANGERE. MA VERONICA NON HA ANCORA IMPARATO.)'],()=>{B.phase='menu';B.sel=1;});
@@ -2537,7 +2537,7 @@ function choose(i,item){
   }
   if(item==='laser'){
     if(G.charges<=0)return say(['VERONICA PREME IL PULSANTE DEL LASER...','NIENTE. LE PILE SONO SCARICHE. GINO VENDE PILE.'],()=>{B.phase='menu';});
-    G.charges--;B.distract=true;B.why='DAL PUNTINO ROSSO';
+    G.charges--;B.distract=true;B.why='DAL PUNTINO ROSSO';B.fx='laser';
     return say(['VERONICA ACCENDE IL LASER!',n+' VEDE IL PUNTINO ROSSO...',pick([n+' LO INSEGUE E SI SCHIANTA CONTRO UN CESTINO. CON DIGNITA\'.',
       n+' LO INSEGUE SU UN MURO VERTICALE. LA FISICA PROTESTA.',n+' LO FISSA COME SE AVESSE VISTO DIO.',n+' FA UN TRIPLO SALTO MORTALE. GIURIA: 9,5.']),
       n+' E\' COMPLETAMENTE DISTRATTO! (CARICHE RIMASTE: '+G.charges+')'],()=>{B.phase='menu';});
@@ -2651,6 +2651,34 @@ function bar(x,y,w,v,label){
   const bx=x+label.length*6+2;
   R(bx,y+1,w,5,3);R(bx+1,y+2,w-2,3,0);R(bx+1,y+2,Math.round((w-2)*v),3,2);
 }
+function note(x,y,c){x=Math.round(x);y=Math.round(y);R(x,y+4,3,2,c);R(x+2,y,1,5,c);R(x+3,y,2,1,c);R(x+4,y+1,1,1,c);}
+function drawFx(fx,cx,vx,vy){ // un effetto diverso per ogni modo di distrarre
+  const r=(x,y,w,h,c)=>R(Math.round(x),Math.round(y),w,h,c),t$=(s,x,y,c)=>txt(s,Math.round(x),Math.round(y),c);
+  if(fx==='laser'){ // puntino rosso che corre
+    const dx=cx+24+Math.sin(frame/6)*34,dy=40+Math.cos(frame/4.3)*6;
+    r(dx-2,dy-2,5,5,0);r(dx-1,dy-1,3,3,3);
+  }else if(fx==='fusa'){ // onde di fusa da Veronica verso il gatto; il gatto vibra e risponde
+    const ox=vx+40,oy=vy+6;
+    for(let i=0;i<3;i++){const rad=3+((frame/1.5+i*6)%18);
+      for(let a=-0.75;a<=0.15;a+=0.12)r(ox+Math.cos(a)*rad,oy+Math.sin(a)*rad,2,2,rad>15?2:3);}
+    const j=frame%4<2?1:0; // linee di vibrazione ai lati del gatto
+    for(const [x,d] of [[cx-6,-1],[cx+51,1]])for(let k=0;k<3;k++){r(x+d*j,18+k*7,2,1,3);r(x+d*(j+2),20+k*7,2,1,3);}
+  }else if(fx==='occhi'){ // cuori che salgono e scintille negli occhi
+    for(let i=0;i<4;i++){const t=(frame*0.7+i*22)%88;
+      spr(S.heart,cx+4+i*11+Math.sin((frame+i*30)/12)*4,48-t*0.5);}
+    if(frame%40<20){for(const sx of [cx+14,cx+32]){r(sx,8,1,5,3);r(sx-2,10,5,1,3);}}
+  }else if(fx==='laccio'){ // il laccio parte dalla mano di Veronica e serpeggia verso il gatto, sopra le scritte
+    const x0=vx+38,tip=cx+8+Math.sin(frame/11)*18;
+    for(let x=x0;x<=tip;x++){const k=(x-x0)/Math.max(1,tip-x0);r(x,49-k*5+Math.sin((x-frame*2)/5)*2*k,1,2,3);}
+    const ty=43+Math.sin((tip-frame*2)/5)*2;r(tip-1,ty,4,3,3);r(tip,ty+1,2,1,0);
+  }else if(fx==='ignora'){ // Veronica fischietta guardando il cielo; il gatto: "?" poi "!"
+    for(let i=0;i<3;i++){const t=(frame+i*25)%75;note(vx+30+t*0.4+Math.sin((frame+i*10)/6)*2,vy-4-t*0.5,t<55?3:2);}
+    t$(frame%120<80?'?':'!',cx+44,2,3);
+  }else if(fx==='bla'){ // chiacchiere a vanvera
+    const t=frame%90,bx=cx-6+Math.min(t,30)*0.4;
+    r(bx,44,32,11,3);r(bx+1,45,30,9,0);r(bx+24,55,3,3,3);t$(t<45?'BLA':'BLA?',bx+4,46,3);
+  }
+}
 function drawBattle(){
   if(B.phase==='flash'){
     drawWorld();
@@ -2661,7 +2689,12 @@ function drawBattle(){
   R(0,0,160,144,0);
   oval(88,40,68,12);oval(0,86,72,12);
   const c=B.c,fr=Math.floor(frame/24)%2;
-  if(B.catX<160)spr(c.spr[fr],B.catX,0,false,3);
+  const fxOn=B.distract&&!B.crash&&B.catX<160;
+  let cox=0,coy=0; // il gatto reagisce all'effetto
+  if(fxOn&&B.fx==='fusa')cox=frame%4<2?1:-1;            // vibra di fusa
+  if(fxOn&&B.fx==='laccio')coy=-Math.round(Math.abs(Math.sin(frame/7))*6); // saltella sul laccio
+  if(fxOn&&B.fx==='ignora')cox=-Math.round(4+Math.sin(frame/20)*4); // si avvicina per farsi notare
+  if(B.catX<160)spr(c.spr[fr],B.catX+cox,coy,false,3);
   // Veronica di spalle
   const vx=B.verX,vy=46+(B.crying&&frame%10<5?1:0);
   spr(S.vu,vx,vy,false,3);
@@ -2671,10 +2704,7 @@ function drawBattle(){
   if(c.map==='fiume'&&B.catX<160){R(B.catX+12,18,9,6,3);R(B.catX+27,18,9,6,3);R(B.catX+21,18,6,2,3);} // occhiali da sole
   if(B.crash&&B.distract&&B.catX<160){ // stelline da botta
     for(let i=0;i<3;i++){const a=frame/10+i*2.1;txt('*',B.catX+21+Math.cos(a)*16,4+Math.sin(a)*4,3);}
-  }else if(B.distract&&B.catX<160){ // puntino del laser
-    const dx=B.catX+24+Math.sin(frame/6)*34,dy=40+Math.cos(frame/4.3)*6;
-    R(dx-2,dy-2,5,5,0);R(dx-1,dy-1,3,3,3);
-  }
+  }else if(fxOn)drawFx(B.fx||'laser',B.catX+cox,vx,vy);
   // info gatto: nome, livello e barra FUSA, chiusi da una L sotto e a destra
   txt(c.name,8,4);
   txt(':L'+c.lv,16,14);
