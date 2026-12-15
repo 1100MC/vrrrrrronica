@@ -359,6 +359,8 @@ const S={
 S.catShy=[mk(recolor(CA,{1:'2',2:'3'})),mk(recolor(CB,{1:'2',2:'3'}))];
 S.bengal=(()=>{const b=r=>{const a=r.slice();a[5]="...311212113....";a[8]="....3332333.....";a[9]="...3122112213...";a[10]="..312211221213..";a[11]="..311221122113.3";a[12]="..312112211213.3";a[13]="..311221122113.3";return a;};return [mk(b(CA)),mk(b(CB))];})();
 S.sphynx=(()=>{const p=r=>{const a=recolor(r,{1:'0'});a[1]="..3........3....";a[2]="..33......33....";a[3]="..303....303....";a[4]="...300000003....";a[5]="...302020203....";a[10]="..302020202003..";a[12]="..300202020003.3";return a;};return [mk(p(CA)),mk(p(CB))];})();
+// i 6 gatti segreti: ognuno col suo travestimento folle
+const SECSPR=(()=>{const d={"LORD CHAMPAGNE":[["....3333333.....","....3333333.....","....3222223.....","..33333333333...","...311111113....","...311212000....","...313111030....","...311121000.0..","....3303033..0..","...3122112213.0.","..312211221213..","..311221122113.3","..312112211213.3","..311221122113.3","..33033333303333","................"],["....3333333.....","....3333333.....","....3222223.....","..33333333333...","...311111113....","...311212000....","...313111030....","...311121000.0..","....3303033..0..","...3122112213.0.","..312211221213.3","..311221122113.3","..312112211213.3","..3112211221133.","..330333333033..","................"]],"CONTESSA DIAMANTE":[[".......0........",".....0.3.0......","...3303030330...","...313333313....","...311111113....","...331212133....","...313111313....","...311121113....","....3030303.....","...3200000023...","..312211221213..","..311221122113.3","..312112211213.3","..311221122113.3","..33033333303333","................"],[".......0........",".....0.3.0......","...3303030330...","...313333313....","...311111113....","...331212133....","...313111313....","...311121113....","....3030303.....","...3200000023...","..312211221213.3","..311221122113.3","..312112211213.3","..3112211221133.","..330333333033..","................"]],"PORTO CERVO":[["................","....33333333....","...3000000003...","...3000220003...","..33333333333...","...311212113....","...333313333....","...311121113333.","....3332333..0..","...3122112213...","..312211221213..","..311221122113.3","..312112211213.3","..311221122113.3","..33033333303333","................"],["................","....33333333....","...3000000003...","...3000220003...","..33333333333...","...311212113....","...333313333....","...311121113333.","....3332333..0..","...3122112213...","..312211221213.3","..311221122113.3","..312112211213.3","..3112211221133.","..330333333033..","................"]],"GNOMO":[[".......3........","......323.......",".....32223......","....3222223.....","..32222222223...","...300000003....","...303000303....","...300121003....","...3111111113...","...3011111103...","..302011110203..","..300201102003.3","..300202020003.3","..300000000003.3","..33033333303333","................"],[".......3........","......323.......",".....32223......","....3222223.....","..32222222223...","...300000003....","...303000303....","...300121003....","...3111111113...","...3011111103...","..302011110203..","..300201102003.3","..300202020003.3","..3000000000033.","..330333333033..","................"]],"PRUGNA":[["................","..3........3....","..33......33..3.","..303....303..3.","...300000003..3.","...333303333.3..","...320333023.3..","...33302033333..","....3000003.....","...3000000003...","..3202020202023.","..3020202020203.","..3202020202023.","..300000000003.3","..33033333303333","................"],["................","..3........3....","..33......33..3.","..303....303..3.","...300000003..3.","...333303333.3..","...320333023.3..","...33302033333..","....3000003.....","...3000000003...","..3202020202023.","..3020202020203.","..3202020202023.","..3000000000033.","..330333333033..","................"]],"DOTT. CALVIZIE":[["................","..3........3....","..33.3333..33...","..303222223.3...","...300000023....","...322202223....","...323202323....","...322232223....","....3000003.....","...3030000303...","..302030302003..","..300003000003.3","..300023320003.3","..300000000003.3","..33033333303333","................"],["................","..3........3....","..33.3333..33...","..303222223.3...","...300000023....","...322202223....","...323202323....","...322232223....","....3000003.....","...3030000303...","..302030302003..","..300003000003.3","..300023320003.3","..3000000000033.","..330333333033..","................"]]};const o={};for(const k in d)o[k]=d[k].map(mk);return o;})();
 S.box=mk(["................","................","................","................",".33..........33.","..33........33..","..333333333333..","..311111111113..","..312222222213..","..311111111113..","..311111111113..","..311113311113..","..311111111113..","..311111111113..","..333333333333..","................"]);
 S.flamingo=mk(["......333.......",".....3113.......","....33133.......","......313.......","......313.......",".....3113.......","....311113......","...31111113.....","...311111113....","....3111113.....",".....33333......",".......3........",".......3........",".......3........",".......3........","......33........"]);
 S.pesca=mk(recolor(BARB,{2:'2'}));S.gattara=mk(recolor(LEA,{2:'0'}));S.barista=mk(recolor(VD,{2:'3'}));
@@ -1094,12 +1096,12 @@ const NEW_CATS=[
  ['chia','lazy','ULTIMO TRAGHETTO','PARTO DOMANI. LO DICO DA 5 ANNI.','HA UN BIGLIETTO PER GENOVA DEL 2021. LO TIENE SOTTO IL CUSCINO.']];
 // gatti segreti: non contano nei 100. Bengala: si fanno accarezzare solo da chi ha almeno 1000 monete. Pelati: hanno freddo.
 const SECRET_CATS=[
- ['borgo','bengal','LORD CHAMPAGNE','IO NON MIAGOLO. IO FACCIO "MIAU", CON L\'ACCENTO.','BENGALA PURO. HA UN CONSULENTE FINANZIARIO E UN CUSCINO CON L\'IDROMASSAGGIO.'],
- ['locarno','bengal','CONTESSA DIAMANTE','MI ACCAREZZANO SOLO I CONTI. QUELLI IN BANCA.','ALLOGGIA AL GRAND HOTEL DAL 1998. IL CONTO LO PAGA UN PICCIONE.'],
- ['chia','bengal','PORTO CERVO','SONO QUI IN INCOGNITO. DI SOLITO STO SULLO YACHT.','E\' ARRIVATO IN ELICOTTERO. HA CHIESTO SE LA TORRE SI PUO\' AFFITTARE.'],
- ['borgo','sphynx','GNOMO','NON FISSARE. SI\', SONO COSI\'. ANCHE TU, PERO\'.','NON HA UN PELO. HA PIU\' RUGHE DI NONNO TIGRE. PATISCE IL FREDDO ANCHE AD AGOSTO.'],
- ['fiume','sphynx','PRUGNA','MI SCOTTO. MI SCOTTO SEMPRE.','SENZA PELO SOTTO IL SOLE DI LUGLIO: HA LA TINTARELLA A STRISCE.'],
- ['chia','sphynx','DOTT. CALVIZIE','IL PELO E\' SOPRAVVALUTATO. E COMUNQUE ERA MIO.','SEMBRA UN POLLO CHE HA VISTO UN FANTASMA. E\' BUONISSIMO.']];
+ ['borgo','bengal','LORD CHAMPAGNE','IO NON MIAGOLO. IO FACCIO "MIAU", CON L\'ACCENTO.','BENGALA PURO, IN CILINDRO E MONOCOLO. HA UN CONSULENTE FINANZIARIO E UN CUSCINO CON L\'IDROMASSAGGIO.'],
+ ['locarno','bengal','CONTESSA DIAMANTE','MI ACCAREZZANO SOLO I CONTI. QUELLI IN BANCA.','TIARA, PERLE E CIGLIA FINTE. ALLOGGIA AL GRAND HOTEL DAL 1998. IL CONTO LO PAGA UN PICCIONE.'],
+ ['chia','bengal','PORTO CERVO','SONO QUI IN INCOGNITO. DI SOLITO STO SULLO YACHT.','CAPPELLO DA CAPITANO, OCCHIALI SCURI, SIGARO DI ERBA GATTA. E\' ARRIVATO IN ELICOTTERO. HA CHIESTO SE LA TORRE SI PUO\' AFFITTARE.'],
+ ['borgo','sphynx','GNOMO','NON FISSARE. SI\', SONO COSI\'. ANCHE TU, PERO\'.','NON HA UN PELO, MA HA UNA BARBA FINTA E UN CAPPELLO A PUNTA. SI CREDE UN NANO DA GIARDINO. PATISCE IL FREDDO ANCHE AD AGOSTO.'],
+ ['fiume','sphynx','PRUGNA','MI SCOTTO. MI SCOTTO SEMPRE.','MASCHERA, BOCCAGLIO E CIAMBELLA A STRISCE. SI IMMERGE IN 20 CENTIMETRI D\'ACQUA. HA LA TINTARELLA A STRISCE.'],
+ ['chia','sphynx','DOTT. CALVIZIE','IL PELO E\' SOPRAVVALUTATO. E COMUNQUE ERA MIO.','RIPORTO, OCCHIALI TONDI E STETOSCOPIO. VISITA TUTTI, ANCHE I SASSI. E\' BUONISSIMO.']];
 const BENGAL_PRICE=1000;
 /* ===== GIRO INFINITO: paesi e gatti generati da un seme (sempre uguali per lo stesso numero di tappa) ===== */
 const GIRO_PRE=['SAN','BORGO','CASTEL','MONTE','VILLA','PONTE','VAL','PORTO','CA\'','ROCCA','PIAN','COLLE'];
@@ -1116,13 +1118,20 @@ function mulberry(a){return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,
 const giroSeed=n=>((G.giroBase||12345)+n*7919)>>>0;
 function giroName(n){const r=mulberry(giroSeed(n)+1);return rndPick(GIRO_PRE,r)+' '+rndPick(GIRO_CORE,r)+rndPick(GIRO_SUF,r);}
 const sprFor=t=>t==='bengal'?S.bengal:t==='sphynx'?S.sphynx:null;
+const SECRET_TXT={
+ 'LORD CHAMPAGNE':['UN BENGALA IN CILINDRO! LORD CHAMPAGNE PORGE UNA ZAMPA DA BACIARE. HA LO SMALTO.','LORD CHAMPAGNE SI LASCIA ACCAREZZARE E STAPPA UNA BOTTIGLIA. DI LATTE. ANNATA 1987.'],
+ 'CONTESSA DIAMANTE':['LA CONTESSA DIAMANTE SCENDE DA UNA LIMOUSINE CHE NON C\'E\'. LA TIARA SI ACCENDE DA SOLA.','LA CONTESSA FA LE FUSA IN FRANCESE. POI MANDA IL CONTO AL PICCIONE.'],
+ 'PORTO CERVO':['PORTO CERVO TI SQUADRA DA DIETRO GLI OCCHIALI SCURI. FUMA UN SIGARO DI ERBA GATTA. ALLE 11 DI MATTINA.','PORTO CERVO SI LASCIA ACCAREZZARE E NOMINA VERONICA CAPITANO DEL SUO YACHT. LO YACHT E\' UNA CIABATTA.'],
+ 'GNOMO':['TRA I CESPUGLI C\'E\' UN NANO DA GIARDINO. SI MUOVE. E\' GNOMO, IL GATTO PELATO COL CAPPELLO A PUNTA!','GNOMO SI LASCIA ACCAREZZARE, POI SI METTE IN POSA VICINO A UN FUNGO. IMMOBILE. PER ORE.'],
+ 'PRUGNA':['DAL FIUME RIEMERGE PRUGNA: MASCHERA, BOCCAGLIO E CIAMBELLA. IN 20 CENTIMETRI D\'ACQUA.','PRUGNA FA LE FUSA DENTRO IL BOCCAGLIO. SEMBRA UN SOTTOMARINO CONTENTO.'],
+ 'DOTT. CALVIZIE':['IL DOTT. CALVIZIE TI VISITA PRIMA CHE TU POSSA DIRE MIAO. DIAGNOSI: TROPPO AMORE PER I GATTI. INCURABILE.','IL DOTT. CALVIZIE SI LASCIA ACCAREZZARE IL RIPORTO. E\' UN ONORE CHE CONCEDE A POCHISSIMI.']};
 function mkCat(map,type,name,motto,dex,extra){
   const pool=[S.catN,S.catF,S.catG];
   const c=Object.assign({kind:'cat',map,x:1,y:1,tx:1,ty:1,px:16,py:16,moving:false,prog:0,sp:1,type,
     zone:map==='borgo'?'B':map==='locarno'?'L':map==='fiume'?'R':map==='chia'?'C':'G',
     name,motto,dex,seen:false,petted:false,timer:30+(Math.random()*120|0),lv:5+(Math.random()*60|0),flip:Math.random()<.5,
     spr:null},extra||{});
-  c.spr=sprFor(type)||catSprite(c);return c;
+  c.spr=(c.secret&&!c.giro&&SECSPR[name])||sprFor(type)||catSprite(c);return c;
 }
 // costruisce la tappa n del giro: mappa, gatti, monete e due personaggi
 function buildGiro(n){
@@ -1394,7 +1403,7 @@ function slideOn(){
   if(e&&e.kind==='npc'){SFX.bump();return say(['SBAM! VERONICA FRENA ADDOSSO A QUALCUNO.','"SCUSI! NON SO FRENARE!" "SI\' SI\', SI VEDE."']);}
   if(SOLID.includes(tile(nx,ny))){SFX.bump();if(Math.random()<.4)say([pick(['SBAM! VERONICA SI FERMA CONTRO UN ALBERO. L\'ALBERO NON SI SPOSTA DI UN MILLIMETRO.','STONK! FRENATA DI FACCIA. 9 IN STILE, 2 IN ATTERRAGGIO.'])]);return;}
   if(G.firstSlide||Math.random()<.35){G.firstSlide=false;
-    say([pick(['VERONICA FINISCE FUORI DALLA CICLABILE E SI SIEDE NELL\'ERBA. CON DIGNITA\'. QUASI.',
+    say([pick(['VERONICA FINISCE FUORI DALLA CICLABILE E SI SIEDE NELL\'ERBA. TANTO VOLEVA FERMARSI PROPRIO QUI.',
       'VERONICA SI FERMA ABBRACCIANDO UN CESPUGLIO. IL CESPUGLIO NON RICAMBIA.',
       'VERONICA NON SA FRENARE. SI FERMA SOLO PERCHE\' FINISCE L\'ASFALTO.'])]);}
 }
@@ -1954,7 +1963,7 @@ const ELUCUBRAZIONI=['VERONICA GUARDA LE STELLE E SI CHIEDE: SE UN GATTO SCAPPA 
  'VERONICA PENSA: E SE DI GIORNO I GATTI FOSSERO SOLO OCCHI CHE SI SONO MESSI UN GATTO ADDOSSO?',
  'VERONICA PENSA: IL BUIO E\' SOLO LA LUCE CHE FA UN PISOLINO. COME I GATTI. COME TUTTI, TRANNE ME.'];
 const TATTOOS=['"MAMA" (CON UNA M SOLA, COME DA TRADIZIONE)','UN GATTO CHE SCAPPA','LA SCRITTA "MIAO" IN GOTICO','UN PARDO CHE SEMBRA UN CAVOLFIORE',
- 'IL NUMERO 745','UNA LACRIMA (OVVIAMENTE)','UN TOPO DI NOME GIORGIO','UN DELFINO CHE TATUA UN DELFINO','LA PAROLA "DIGNITA\'" CON UN ERRORE','UNA CAPRA NEL FIUME'];
+ 'IL NUMERO 745','UNA LACRIMA (OVVIAMENTE)','UN TOPO DI NOME GIORGIO','UN DELFINO CHE TATUA UN DELFINO','LA PAROLA "MIAO" CON UN ERRORE','UNA CAPRA NEL FIUME'];
 function nightEvent(){
   const pool=curMap==='locarno'?['eluc','eluc','festa','tattoo']:['eluc','eluc','festa','tattoo','dormire'];
   const ev=pick(pool);
@@ -2379,7 +2388,7 @@ function updateBattle(){
     if(B.t>=42){B.phase='talk';
       const c=B.c,first=c.map==='fiume'?'UN GATTO ESTIVO, CON GLI OCCHIALI DA SOLE: '+c.name+'!':c.type==='fast'?'UN GATTO VELOCISSIMO! E\' '+c.name+'!':c.type==='glass'?'TRA I VETRI SPUNTA UN GATTO: '+c.name+'!':'APPARE UN GATTO SELVATICO: '+c.name+'!';
       c.seen=true;
-      const first2=c.type==='bengal'?'UN GATTO DI LUSSO! E\' UN BENGALA: '+c.name+'! HA UN COLLARE CHE COSTA PIU\' DI CASA TUA.'
+      const first2=(c.secret&&!c.giro&&SECRET_TXT[c.name])?SECRET_TXT[c.name][0]:c.type==='bengal'?'UN GATTO DI LUSSO! E\' UN BENGALA: '+c.name+'! HA UN COLLARE CHE COSTA PIU\' DI CASA TUA.'
         :c.type==='sphynx'?'APPARE UN GATTO... SENZA PELO: '+c.name+'! E\' UN PO\' BRUTTINO. NON DIRGLIELO.'
         :c.map==='chia'?'UN RANDAGIO DI CHIA, COL SALE NEI BAFFI: '+c.name+'!'
         :c.giro?'UN GATTO DI '+giroName(G.giro)+': '+c.name+'!'
@@ -2430,7 +2439,7 @@ const COUNTERS=[
      return k?['GRAFFIA LO ZAINO DI VERONICA: CADONO '+k+(k===1?' MONETA.':' MONETE.'),n+' NE NASCONDE UNA SOTTO LA ZAMPA. FA FINTA DI NIENTE.']
              :['GRAFFIA LO ZAINO DI VERONICA... MA E\' GIA\' VUOTO.',n+' E\' DELUSO. ANCHE UN PO\' PER TE.'];}],
   ['SOFFIO','hiss',n=>['FSSSSSSH! UN SOFFIO DA CAFFETTIERA.','VERONICA RESTA SPETTINATA PER IL RESTO DELLA GIORNATA.']],
-  ['PALLA DI PELO','ball',n=>['BLEAH. UNA PALLA DI PELO SULLE SCARPE DI VERONICA.','DIGNITA\' -1. LE SCARPE -2.']],
+  ['PALLA DI PELO','ball',n=>['BLEAH. UNA PALLA DI PELO SULLE SCARPE DI VERONICA.','LE SCARPE NON SARANNO MAI PIU\' LE STESSE.']],
   ['AGGUATO ALLE CAVIGLIE','ankle',n=>['SBUCA DA SOTTO E MORDICCHIA UNA CAVIGLIA!','VERONICA SALTELLA SU UNA GAMBA SOLA. '+n+' SEMBRA SODDISFATTO.']],
   ['ZAMPATA SUL NASO','nose',n=>{G.liters=+(G.liters+0.2).toFixed(1);return ['PAF! UNA ZAMPATA PRECISA, SENZA UNGHIE. QUASI.','VERONICA STARNUTISCE E LE SCAPPA UNA LACRIMA. (+0.2 LITRI)'];}],
   ['TESTATA','head',n=>['UNA TESTATA DRITTA NELLO STINCO!','FA MALE. MA NEL LINGUAGGIO DEI GATTI E\' QUASI UN COMPLIMENTO.']]];
@@ -2570,7 +2579,7 @@ function choose(i,item){
   if(item==='laser'){
     if(G.charges<=0)return say(['VERONICA PREME IL PULSANTE DEL LASER...','NIENTE. LE PILE SONO SCARICHE. GINO VENDE PILE.'],()=>{B.phase='menu';});
     G.charges--;B.distract=true;B.why='DAL PUNTINO ROSSO';B.fx='laser';
-    return say(['VERONICA ACCENDE IL LASER!',n+' VEDE IL PUNTINO ROSSO...',pick([n+' LO INSEGUE E SI SCHIANTA CONTRO UN CESTINO. CON DIGNITA\'.',
+    return say(['VERONICA ACCENDE IL LASER!',n+' VEDE IL PUNTINO ROSSO...',pick([n+' LO INSEGUE E SI SCHIANTA CONTRO UN CESTINO. POI FA FINTA DI AVERLO FATTO APPOSTA.',
       n+' LO INSEGUE SU UN MURO VERTICALE. LA FISICA PROTESTA.',n+' LO FISSA COME SE AVESSE VISTO DIO.',n+' FA UN TRIPLO SALTO MORTALE. GIURIA: 9,5.']),
       n+' E\' COMPLETAMENTE DISTRATTO! (CARICHE RIMASTE: '+G.charges+')'],()=>{B.phase='menu';});
   }
@@ -2617,7 +2626,7 @@ function endBattle(res){
       if(c.type==='lazy'&&c.map!=='chia')relocate(c,3);   // e' andato a cercare da mangiare
       const extra=c.type==='jap'?[]:countReturnPet(c);
       if(!c.giro&&!c.secret&&dexPetted()===dexCats().length&&!G.dex100)G.pending100=true;
-      if(c.secret&&c.type!=='jap')return say([c.type==='bengal'?'HAI ACCAREZZATO UN BENGALA! VERONICA SI SENTE RICCA. LO E\', ANCHE: MA NON HA SPESO UNA MONETA.':'HAI ACCAREZZATO UN GATTO PELATO! E\' MORBIDO COME UNA PESCA. E CALDO COME UNA BORSA DELL\'ACQUA.',
+      if(c.secret&&c.type!=='jap')return say([(!c.giro&&SECRET_TXT[c.name])?SECRET_TXT[c.name][1]:c.type==='bengal'?'HAI ACCAREZZATO UN BENGALA! VERONICA SI SENTE RICCA. LO E\', ANCHE: MA NON HA SPESO UNA MONETA.':'HAI ACCAREZZATO UN GATTO PELATO! E\' MORBIDO COME UNA PESCA. E CALDO COME UNA BORSA DELL\'ACQUA.',
         '(GATTO SEGRETO: NON CONTA NEI 100. CONTA NEL CUORE.)',...extra]);
       if(c.map==='chia'){
         toColony(c);const n=chiaPetted();
@@ -2735,7 +2744,7 @@ function drawBattle(){
   if(B.costume){for(let r=0;r<7;r++){R(vx+12-r,vy-2+r,r+1,1,3);R(vx+36,vy-2+r,r+1,1,3);}R(vx+9,vy+30,30,3,3);}
   B.tears.forEach(t=>{R(t.x,t.y,2,3,2);R(t.x,t.y,1,1,0);});
   B.hearts.forEach(h=>spr(S.heart,h.x,h.y));
-  if(c.map==='fiume'&&B.catX<160){const gx=B.catX+cox,gy=18+coy;R(gx+12,gy,9,6,3);R(gx+27,gy,9,6,3);R(gx+21,gy,6,2,3);} // occhiali da sole
+  if(c.map==='fiume'&&B.catX<160&&!(c.secret&&!c.giro)){const gx=B.catX+cox,gy=18+coy;R(gx+12,gy,9,6,3);R(gx+27,gy,9,6,3);R(gx+21,gy,6,2,3);} // occhiali da sole
   drawCounter(vx,vy);
   if(B.crash&&B.distract&&B.catX<160){ // stelline da botta
     for(let i=0;i<3;i++){const a=frame/10+i*2.1;txt('*',B.catX+21+Math.cos(a)*16,4+Math.sin(a)*4,3);}
@@ -2800,7 +2809,7 @@ function drawWorld(){
     if(sx<-16||sx>160||sy<-20||sy>144)return;
     const fr=c.petted?0:(c.moving?Math.floor(c.prog/4)%2:Math.floor((frame+c.lv*7)/30)%2);
     spr(c.spr[fr],sx,sy,c.flip);
-    if(c.map==='fiume'){R(sx+4,sy+6,3,2,3);R(sx+9,sy+6,3,2,3);R(sx+7,sy+6,2,1,3);} // occhiali da sole
+    if(c.map==='fiume'&&!(c.secret&&!c.giro)){R(sx+4,sy+6,3,2,3);R(sx+9,sy+6,3,2,3);R(sx+7,sy+6,2,1,3);} // occhiali da sole
     if(c.petted&&(frame+c.lv*11)%100<55)spr(S.heart,sx+5,sy-6-((frame>>3)%2));
     if(c.type==='pardo'&&!c.petted&&frame%60<30){R(sx+5,sy-5,6,2,3);R(sx+6,sy-7,1,2,3);R(sx+9,sy-7,1,2,3);} // coroncina
   }});});
