@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Vrrrrrronica",
+  "short_name": "Vrrrrrronica",
+  "description": "Veronica deve accarezzare tutti i gatti del mondo. Ma quando li vede piange di gioia, e loro scappano. Gotta pet 'em all!",
+  "lang": "it",
+  "start_url": "./?app",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#c6c4bf",
+  "theme_color": "#c6c4bf",
+  "categories": ["games"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
